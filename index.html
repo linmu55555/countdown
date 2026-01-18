@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春节倒计时</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #fef2f2, #fef3c7, #fef2f2);
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+        }
+        h1 {
+            font-size: 60px;
+            color: #b91c1c;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            font-size: 36px;
+            color: #b45309;
+            margin-bottom: 40px;
+        }
+        .countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .time-value {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(to bottom, #dc2626, #991b1b);
+            border: 4px solid #fbbf24;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .time-label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #374151;
+        }
+        .separator {
+            font-size: 40px;
+            color: #dc2626;
+            margin-bottom: 10px;
+        }
+        .message {
+            background: #dc2626;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #fbbf24;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .message h3 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .message p {
+            font-size: 18px;
+            color: #fef3c7;
+        }
+        .decoration {
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧧 春节倒计时 🧧</h1>
+        <h2>距离2026年春节还有</h2>
+        
+        <div class="countdown">
+            <div class="time-unit">
+                <div class="time-value" id="days">31</div>
+                <div class="time-label">天</div>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-unit">
+                <div class="time-value" id="hours">00</div>
+                <div class="time-label">小时</div>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-unit">
+                <div class="time-value" id="minutes">00</div>
+                <div class="time-label">分钟</div>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-unit">
+                <div class="time-value" id="seconds">00</div>
+                <div class="time-label">秒</div>
+            </div>
+        </div>
+
+        <div class="message">
+            <h3>新春快乐！恭喜发财！</h3>
+            <p>2026年2月17日 农历正月初一</p>
+        </div>
+
+        <div class="decoration">🎆 ✨ 🎇 ✨ 🎆</div>
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const springFestival = new Date(2026, 1, 17, 0, 0, 0).getTime();
+            const now = new Date().getTime();
+            const difference = springFestival - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((difference / 1000 / 60) % 60);
+                const seconds = Math.floor((difference / 1000) % 60);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 100);
+    </script>
+</body>
+</html>
